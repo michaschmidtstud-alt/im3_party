@@ -59,7 +59,11 @@
                 <div class="temperature-period-tooltip humidity-period-tooltip" id="humidity-period-tooltip" hidden></div>
             </div>
             <p class="temperature-accuracy" id="humidity-accuracy"></p>
-            <p class="temperature-explainer">Viele Gäste, warme Luft und wenig Luftaustausch liessen die Feuchtigkeit im Raum steigen. Je voller die Tanzfläche wurde, desto dichter fühlte sich die Luft an – bis selbst die Fenster den Überblick verloren.</p>
+            <div class="temperature-explainer">
+                <h3>Feuchte Luft, laute Refrains</h3>
+                <p>Um 17 Uhr misst die Box im Studio <strong>36,1 % relative Luftfeuchtigkeit</strong>. Mitten im Karaoke-Kapitel erreicht sie um 21:14 Uhr <strong>48,5 %</strong>. Ob alle den Text konnten, bleibt offen. Die Luft hatte jedenfalls schon einiges mitbekommen.</p>
+                <p>Die Mensa erreicht ihren Höchstwert später. Dort sind es um <strong>23:20 Uhr 42,9 %</strong>.</p>
+            </div>
         </div>
     </section>
 
@@ -86,6 +90,7 @@
 </main>
 
 <script src="javascript/js.js"></script>
+<script src="javascript/chart-annotations.js"></script>
 <script>
     const rows = window.PARTY_UNLOAD_DATA?.data || [];
     const boxes = {

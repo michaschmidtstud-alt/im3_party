@@ -58,7 +58,11 @@
                 <div class="temperature-period-tooltip noise-period-tooltip" id="noise-period-tooltip" hidden></div>
             </div>
             <p class="temperature-accuracy" id="noise-accuracy"></p>
-            <p class="temperature-explainer">Gespräche, Musik und eine volle Tanzfläche bestimmten gemeinsam den Pegel. Mit jedem Song wurde es lauter – kurze ruhigere Phasen gaben Ohren und Stimmen zwischendurch eine kleine Pause.</p>
+            <div class="temperature-explainer">
+                <h3>Das Studio gibt eine Zugabe</h3>
+                <p>Um <strong>22:11 Uhr</strong> misst die Box im Studio <strong>91,2 dB</strong>, den Höchstwert der Nacht. Über die Qualität der zweiten Strophe schweigt das Messgerät. Über die Lautstärke herrscht Klarheit.</p>
+                <p>Um ein Uhr meldet das Studio noch einmal <strong>81,9 dB</strong>. Bei der letzten Messung kurz vor drei liegt der Pegel bei <strong>22,4 dB</strong>. Zeit, die Stimme für morgen zu schonen.</p>
+            </div>
         </div>
     </section>
 
@@ -85,6 +89,7 @@
 </main>
 
 <script src="javascript/js.js"></script>
+<script src="javascript/chart-annotations.js"></script>
 <script>
     const rows = window.PARTY_UNLOAD_DATA?.data || [];
     const boxes = {

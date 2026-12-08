@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main class="paper">
+<main class="paper landing-paper">
     <header class="masthead">
         <a class="edition" href="index.html"><span>MMP</span><mark>NEWS</mark></a>
         <div class="issue">
@@ -47,7 +47,9 @@
             </figure>
         </div>
 
-        <article class="story-copy" id="story-copy" aria-label="Story aus den Messdaten"></article>
+        <div class="story-copy">
+            <p>Vom ersten Becher im Innenhof bis zum letzten Shot. <a class="story-link" href="#abendprotokoll">Zum Abendprotokoll ↓</a></p>
+        </div>
     </section>
 
     <section class="overview" aria-labelledby="overview-title">
@@ -55,64 +57,80 @@
         <div class="metric-grid" id="metric-grid"></div>
     </section>
 
-    <section class="linea-story landing-story" aria-labelledby="linea-story-title">
+    <section class="linea-story landing-story" id="abendprotokoll" aria-labelledby="linea-story-title">
         <p class="linea-story-kicker">Die Nacht in vier Kapiteln</p>
         <h2 id="linea-story-title">Abendprotokoll</h2>
-        <p class="linea-story-intro">Für unser IM 3 Projekt haben wir die Ersti-Party mit Sensorboxen aufgezeichnet: Temperatur, Luftfeuchtigkeit, Alkoholpegel und Gästezahl zeigen, wie sich die Nacht Schritt für Schritt verändert hat. Eine kurze Geschichte über neue Gesichter, mutige Karaoke und den Moment, in dem niemand mehr auf die Uhr schaute.</p>
-        <div class="linea-timeline">
-            <svg class="linea-route" viewBox="0 0 860 1720" preserveAspectRatio="none" aria-hidden="true">
-                <path class="linea-route-main" d="M428 0 C428 95 178 70 178 190 C178 315 686 250 686 386 C686 515 205 455 205 600 C205 748 668 680 668 830 C668 970 188 905 188 1060 C188 1210 690 1135 690 1295 C690 1445 426 1415 426 1720" />
-                <path class="linea-route-dots" d="M428 0 C428 95 178 70 178 190 C178 315 686 250 686 386 C686 515 205 455 205 600 C205 748 668 680 668 830 C668 970 188 905 188 1060 C188 1210 690 1135 690 1295 C690 1445 426 1415 426 1720" />
-            </svg>
-            <article class="linea-event">
-                <figure class="story-photo">
-                    <img src="assets/partyfoto-01.png" alt="Foto vom Beginn der Party">
-                    <figcaption>Im Innenhof sammelt sich der Abend.</figcaption>
-                </figure>
-                <div>
-                    <span>17:00</span>
-                    <p class="linea-chapter">Kapitel eins</p>
-                    <h3>Ein Abend beginnt vorsichtig</h3>
-                    <p>Am Anfang stehen noch kleine Gruppen draussen im Innenhof. Jacken bleiben an, Namen werden zum ersten Mal gesagt und direkt wieder vergessen. Alle wirken, als hätten sie einen Plan – bis der erste Becher in der Hand landet und aus vorsichtigem Ankommen langsam echte Gespräche werden.</p>
+        <p class="linea-story-intro">Wir haben Gäste gezählt und in Mensa und Studio Temperatur, Luftfeuchtigkeit und Lautstärke gemessen. Auch ein Alkoholtester war im Einsatz. Hier steht, was die Geräte mitbekamen und was uns selbst in Erinnerung blieb.</p>
+        <div class="night-timeline">
+            <aside class="night-desk" aria-label="Verlauf der Partynacht" hidden>
+                <div class="night-clock">
+                    <p>Nachtschicht <span id="night-date">30. Sept.</span></p>
+                    <time id="night-time" datetime="2026-09-30T17:00:00">17:00</time>
+                    <div class="night-progress" aria-hidden="true"><div></div></div>
                 </div>
-            </article>
-            <article class="linea-event">
-                <figure class="story-photo">
-                    <img src="assets/partyfoto-02.png" alt="Foto von den ersten Drinks">
-                    <figcaption>In der Mensa ist das Buffet schon gut geplündert.</figcaption>
-                </figure>
-                <div>
-                    <span>18:30-20:30</span>
-                    <p class="linea-chapter">Kapitel zwei</p>
-                    <h3>Plötzlich kennt jede:r jede:n</h3>
-                    <p>In der Mensa stehen die ersten Gruppen vor dem Buffet, das bereits erstaunlich leer aussieht. Teller werden balanciert, letzte gute Stücke gesichert und zwischen Servietten und Getränken entstehen neue Gespräche. Die anfängliche Zurückhaltung ist verschwunden.</p>
-                </div>
-            </article>
-            <article class="linea-event">
-                <figure class="story-photo">
-                    <img src="assets/partyfoto-03.png" alt="Foto von der Tanzfläche">
-                    <figcaption>Spätestens jetzt singt der ganze Raum.</figcaption>
-                </figure>
-                <div>
-                    <span>20:30-22:30</span>
-                    <p class="linea-chapter">Kapitel drei</p>
-                    <h3>Dann übernimmt Karaoke das Studio</h3>
-                    <p>Mit der ersten Karaoke-Runde kippt die Stimmung endgültig von gesellig zu legendär. Niemand kennt die zweite Strophe, aber alle kennen den Refrain. Die Luft wird wärmer, die Musik lauter und selbst ein überraschender Backflip fühlt sich plötzlich wie eine völlig vernünftige Idee an.</p>
-                </div>
-            </article>
-            <article class="linea-event">
-                <figure class="story-photo">
-                    <img src="assets/partyfoto-04.png" alt="Foto vom Ende der Party">
-                    <figcaption>Eine Gruppe nimmt noch den letzten Shot.</figcaption>
-                </figure>
-                <div>
-                    <span>22:30-03:00</span>
-                    <p class="linea-chapter">Kapitel vier</p>
-                    <h3>Der letzte Shot wird eingeschenkt</h3>
-                    <p>Irgendwann werden die Gruppen wieder kleiner, aber ein paar bleiben noch einen Moment länger stehen. Der letzte Shot wandert durch die Runde, Verabschiedungen dauern länger als geplant und jeder tut so, als wäre noch nicht ganz Schluss. Zurück bleiben leere Becher, schwere Luft und genug Geschichten für den nächsten Morgen.</p>
-                </div>
-            </article>
+                <div class="night-dispatch" id="night-dispatch"></div>
+            </aside>
+            <div class="night-chapters">
+                <article class="night-chapter night-arrival" aria-labelledby="ankommen">
+                    <figure class="story-photo">
+                        <img src="assets/partyfoto-01.png" alt="Foto vom Beginn der Party" loading="lazy" decoding="async">
+                        <figcaption>Im Innenhof sammelt sich der Abend.</figcaption>
+                    </figure>
+                    <div class="night-inline"></div>
+                    <div class="night-copy">
+                        <time datetime="2026-09-30T17:00:00">17:00</time>
+                        <p class="linea-chapter">Kapitel eins</p>
+                        <h3 id="ankommen">Ein Abend beginnt vorsichtig</h3>
+                        <p>Am Anfang stehen noch kleine Gruppen draussen im Innenhof. Jacken bleiben an, Namen werden zum ersten Mal gesagt und direkt wieder vergessen. Alle wirken, als hätten sie einen Plan – bis der erste Becher in der Hand landet und aus vorsichtigem Ankommen langsam echte Gespräche werden.</p>
+                        <p class="night-evidence"></p>
+                    </div>
+                </article>
+                <article class="night-chapter" aria-labelledby="mensa">
+                    <figure class="story-photo">
+                        <img src="assets/partyfoto-02.png" alt="Foto von den ersten Drinks" loading="lazy" decoding="async">
+                        <figcaption>In der Mensa ist das Buffet schon gut geplündert.</figcaption>
+                    </figure>
+                    <div class="night-copy">
+                        <time datetime="2026-09-30T18:30:00">18:30</time>–<time datetime="2026-09-30T20:30:00">20:30</time>
+                        <p class="linea-chapter">Kapitel zwei</p>
+                        <h3 id="mensa">Plötzlich kennt jede:r jede:n</h3>
+                        <p>In der Mensa stehen die ersten Gruppen vor dem Buffet, das bereits erstaunlich leer aussieht. Teller werden balanciert, letzte gute Stücke gesichert und zwischen Servietten und Getränken entstehen neue Gespräche. Die anfängliche Zurückhaltung ist verschwunden.</p>
+                        <p class="night-evidence"></p>
+                    </div>
+                    <div class="night-inline"></div>
+                </article>
+                <article class="night-chapter" aria-labelledby="karaoke">
+                    <figure class="story-photo">
+                        <img src="assets/partyfoto-03.png" alt="Foto von der Tanzfläche" loading="lazy" decoding="async">
+                        <figcaption>Spätestens jetzt singt der ganze Raum.</figcaption>
+                    </figure>
+                    <div class="night-copy">
+                        <time datetime="2026-09-30T20:30:00">20:30</time>–<time datetime="2026-09-30T22:30:00">22:30</time>
+                        <p class="linea-chapter">Kapitel drei</p>
+                        <h3 id="karaoke">Dann übernimmt Karaoke das Studio</h3>
+                        <p>Mit der ersten Karaoke-Runde kippt die Stimmung endgültig von gesellig zu legendär. Niemand kennt die zweite Strophe, aber alle kennen den Refrain. Selbst ein überraschender Backflip fühlt sich plötzlich wie eine völlig vernünftige Idee an.</p>
+                        <p class="night-evidence"></p>
+                    </div>
+                    <div class="night-inline"></div>
+                </article>
+                <article class="night-chapter" aria-labelledby="letzter-shot">
+                    <figure class="story-photo">
+                        <img src="assets/partyfoto-04.png" alt="Foto vom Ende der Party" loading="lazy" decoding="async">
+                        <figcaption>Eine Gruppe nimmt noch den letzten Shot.</figcaption>
+                    </figure>
+                    <div class="night-copy">
+                        <time datetime="2026-09-30T22:30:00">22:30</time>–<time datetime="2026-10-01T03:00:00">03:00</time>
+                        <p class="linea-chapter">Kapitel vier</p>
+                        <h3 id="letzter-shot">Der letzte Shot wird eingeschenkt</h3>
+                        <p>Irgendwann werden die Gruppen wieder kleiner, aber ein paar bleiben noch einen Moment länger stehen. Der letzte Shot wandert durch die Runde, Verabschiedungen dauern länger als geplant und jeder tut so, als wäre noch nicht ganz Schluss. Zurück bleiben leere Becher, schwere Luft und genug Geschichten für den nächsten Morgen.</p>
+                        <p class="night-evidence"></p>
+                    </div>
+                    <div class="night-inline"></div>
+                </article>
+            </div>
         </div>
+        <p class="night-source">Die Grafiken zeigen Sensorwerte aus Mensa (Box 7) und Studio (Box 3) sowie verlässliche Gästezählungen. Bei mehr als 2½ Minuten zwischen Sensorwerten bleibt die Linie unterbrochen. Die Uhr folgt dem Lesefortschritt.</p>
+        <noscript><p class="night-source">Aktiviere JavaScript für die Messwerte im Abendprotokoll.</p></noscript>
         <p class="linea-story-ending">Was draussen noch nach Ankommen aussah, endete drinnen als kleine Legende mit leeren Bechern, heiseren Stimmen und einem letzten Shot zu viel.</p>
     </section>
 
@@ -123,176 +141,7 @@
 </main>
 
 <script src="javascript/js.js"></script>
-<script>
-    const rows = window.PARTY_UNLOAD_DATA?.data || [];
-    const boxes = {
-        3: { name: "Studio" },
-        7: { name: "Mensa" }
-    };
-    const metrics = {
-        temperature_c: { label: "Temperatur", unit: "°C", accent: "red", digits: 1 },
-        humidity_pct: { label: "Luftfeuchtigkeit", unit: "%", accent: "blue", digits: 0 },
-        noise_pct: { label: "Lautstärke", unit: "dB", accent: "orange", digits: 1 }
-    };
-    const metricConfig = [
-        { id: "temperature", key: "temperature_c", label: "Temperatur", unit: "°C", accent: "red", digits: 1, href: "temperature.html" },
-        { id: "humidity", key: "humidity_pct", label: "Luftfeuchtigkeit", unit: "%", accent: "blue", digits: 0, href: "humidity.html" },
-        { id: "noise", key: "noise_pct", label: "Lautstärke", unit: "dB", accent: "orange", digits: 1, href: "noise.html" }
-    ];
-
-    function valuesFor(key) {
-        return rows
-            .map((row) => row[key])
-            .filter((value) => typeof value === "number" && Number.isFinite(value));
-    }
-
-    function latestMetricValue(key) {
-        for (let i = rows.length - 1; i >= 0; i--) {
-            const value = rows[i][key];
-            if (typeof value === "number" && Number.isFinite(value)) {
-                return value;
-            }
-        }
-        return null;
-    }
-
-    function format(value, digits, unit) {
-        if (value === null || value === undefined || Number.isNaN(value)) return "--";
-        return `${value.toFixed(digits)} ${unit}`;
-    }
-
-    function strongestFor(key, direction = "max") {
-        let best = null;
-        for (const row of rows) {
-            const value = row[key];
-            if (typeof value !== "number" || !Number.isFinite(value)) continue;
-            if (!best || (direction === "max" ? value > best.value : value < best.value)) {
-                best = { value, box: row.box_id, time: row.measured_at };
-            }
-        }
-        return best;
-    }
-
-    function timeOnly(dateTime) {
-        return dateTime ? dateTime.slice(11, 16) : "--:--";
-    }
-
-    document.getElementById("metric-grid").innerHTML = metricConfig.map((metric) => {
-        const values = valuesFor(metric.key);
-        const peak = strongestFor(metric.key);
-        return `<a class="metric-card ${metric.accent}" id="${metric.id}" href="${metric.href}" aria-label="${metric.label} öffnen">
-            <div class="metric-label">${metric.label}</div>
-            <strong>${format(peak?.value, metric.digits, metric.unit)}</strong>
-            <span class="metric-note">${values.length ? "Peak" : "nicht gemessen"}</span>
-        </a>`;
-    }).join("");
-
-    const humidityPeak = strongestFor("humidity_pct");
-    const noisePeak = strongestFor("noise_pct");
-    const latestTemp = latestMetricValue("temperature_c");
-    const latestHumidity = latestMetricValue("humidity_pct");
-    const latestNoise = latestMetricValue("noise_pct");
-    document.getElementById("story-copy").innerHTML = `
-        <p><strong>Die Nacht in Zahlen:</strong> Lautstärke-Peak um ${timeOnly(noisePeak?.time)} mit ${format(noisePeak?.value, 1, "dB")}, feuchtester Moment um ${timeOnly(humidityPeak?.time)} mit ${format(humidityPeak?.value, 1, "%")}. Am Schluss: ${format(latestTemp, 1, "°C")}, ${format(latestHumidity, 0, "%")} und ${format(latestNoise, 1, "dB")}.</p>
-    `;
-
-    const lineaCards = document.querySelectorAll(".linea-event");
-    const timeline = document.querySelector(".linea-timeline");
-    const routePaths = document.querySelectorAll(".linea-route-main");
-    let focusedCard = lineaCards[0] || null;
-    routePaths.forEach((path) => {
-        const length = Math.ceil(path.getTotalLength());
-        path.dataset.routeLength = length;
-        path.style.setProperty("--route-length", length);
-        path.style.strokeDashoffset = length;
-    });
-
-    lineaCards.forEach((card) => {
-        card.querySelectorAll("path, circle").forEach((shape) => {
-            const length = Math.ceil(shape.getTotalLength());
-            shape.dataset.drawLength = length;
-            shape.style.setProperty("--draw-length", length);
-            shape.style.strokeDashoffset = length;
-        });
-    });
-
-    const cardObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) entry.target.classList.add("is-visible");
-        });
-    }, { threshold: 0.35 });
-
-    lineaCards.forEach((card) => {
-        cardObserver.observe(card);
-    });
-
-    const updateTimelineProgress = () => {
-        if (timeline) {
-            const timelineRect = timeline.getBoundingClientRect();
-            const routeStart = window.innerHeight * 0.78;
-            const routeEnd = window.innerHeight * 0.22;
-            const routeProgress = Math.max(0, Math.min((routeStart - timelineRect.top) / Math.max(timelineRect.height - routeEnd, 1), 1));
-
-            routePaths.forEach((path) => {
-                const length = Number(path.dataset.routeLength || 0);
-                path.style.strokeDashoffset = length * (1 - routeProgress);
-            });
-        }
-
-        let nearestCard = null;
-        let shortestDistance = Number.POSITIVE_INFINITY;
-        let focusedDistance = Number.POSITIVE_INFINITY;
-        const focusPoint = window.innerHeight * 0.52;
-
-        lineaCards.forEach((card) => {
-            const cardRect = card.getBoundingClientRect();
-            const cardCenter = cardRect.top + cardRect.height / 2;
-            const distanceToFocus = Math.abs(cardCenter - focusPoint);
-            const drawStart = window.innerHeight * 0.82;
-            const drawEnd = window.innerHeight * 0.38;
-            const drawProgress = Math.max(0, Math.min((drawStart - cardRect.top) / Math.max(drawStart - drawEnd, 1), 1));
-
-            if (distanceToFocus < shortestDistance) {
-                nearestCard = card;
-                shortestDistance = distanceToFocus;
-            }
-
-            if (card === focusedCard) focusedDistance = distanceToFocus;
-
-            card.querySelectorAll("path, circle").forEach((shape) => {
-                const length = Number(shape.dataset.drawLength || 0);
-                shape.style.strokeDashoffset = length * (1 - drawProgress);
-            });
-
-            if (drawProgress >= 0.98) {
-                card.classList.add("is-drawn");
-            } else {
-                card.classList.remove("is-drawn");
-            }
-        });
-
-        const switchThreshold = Math.min(80, window.innerHeight * 0.08);
-        if (!focusedCard || (nearestCard !== focusedCard && shortestDistance + switchThreshold < focusedDistance)) {
-            focusedCard = nearestCard;
-        }
-
-        lineaCards.forEach((card) => {
-            card.classList.toggle("is-current", card === focusedCard);
-        });
-    };
-
-    updateTimelineProgress();
-    let timelineFrame = null;
-    const requestTimelineUpdate = () => {
-        if (timelineFrame !== null) return;
-        timelineFrame = window.requestAnimationFrame(() => {
-            timelineFrame = null;
-            updateTimelineProgress();
-        });
-    };
-
-    window.addEventListener("scroll", requestTimelineUpdate, { passive: true });
-    window.addEventListener("resize", requestTimelineUpdate);
-</script>
+<script src="javascript/guest-data.js"></script>
+<script src="javascript/night-story.js"></script>
 </body>
 </html>

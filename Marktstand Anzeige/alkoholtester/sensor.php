@@ -19,7 +19,6 @@ function holeSensorDaten(): array
     $antwort = curl_exec($ch);
     $status  = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     $curlErr = curl_error($ch);
-    curl_close($ch);
 
     if ($antwort === false || $status !== 200) {
         return ['fehler' => 'API nicht erreichbar' . ($curlErr ? ': ' . $curlErr : '')];

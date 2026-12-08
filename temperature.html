@@ -47,7 +47,7 @@
                     </div>
                     <div class="thermometer-bulb"></div>
                 </div>
-                <input class="temperature-slider" id="temperature-slider" type="range" step="0.1" aria-label="Temperatur auswählen">
+                <input class="temperature-slider" id="temperature-slider" type="range" step="0.5" aria-label="Temperatur auswählen">
             </div>
 
             <output class="temperature-selection" id="temperature-selection" for="temperature-slider">-- °C</output>
@@ -61,6 +61,12 @@
                 <div class="temperature-timeline-axis" id="temperature-timeline-axis" aria-hidden="true"></div>
                 <div class="temperature-timeline-lanes" id="temperature-timeline-lanes"></div>
                 <div class="temperature-period-tooltip" id="temperature-period-tooltip" hidden></div>
+            </div>
+            <p class="temperature-accuracy">Messwerte auf halbe Grad gerundet</p>
+            <div class="temperature-explainer">
+                <h3>Die Mensa hält die Wärme</h3>
+                <p>Während im Studio Karaoke läuft, steigt die Temperatur dort vorübergehend auf <strong>24,6 °C</strong>. Den Höchstwert der Nacht holt sich aber die Mensa mit <strong>25,8 °C um 00:52 Uhr</strong>. Wer nach Mitternacht eine Abkühlung sucht, hat am Buffet offenbar die falsche Adresse.</p>
+                <p>Kurz vor drei misst die Box in der Mensa noch <strong>25,2 °C</strong>. Im Studio sind es da bereits <strong>23,4 °C</strong>.</p>
             </div>
         </div>
     </section>
@@ -114,15 +120,21 @@
     const timelineLanes = document.getElementById("temperature-timeline-lanes");
     const periodTooltip = document.getElementById("temperature-period-tooltip");
 
-    const minTemperature = Math.floor(Math.min(...points.map((point) => point.value)) * 10) / 10;
-    const maxTemperature = Math.ceil(Math.max(...points.map((point) => point.value)) * 10) / 10;
-    const startTemperature = Math.round(((minTemperature + maxTemperature) / 2) * 10) / 10;
+    const temperatureStep = Number(slider.step);
+    const roundToStep = (value) => Math.round(value / temperatureStep) * temperatureStep;
     const timestamp = (point) => Date.parse(point.time.replace(" ", "T"));
     const timelineDate = points[0]?.time?.slice(0, 10) || "2026-09-30";
     const timelineStart = Date.parse(`${timelineDate}T17:00:00`);
     const timelineEnd = timelineStart + 10 * 60 * 60 * 1000;
     const timelineDuration = Math.max(timelineEnd - timelineStart, 1);
     const timelineHours = Array.from({ length: 11 }, (_, index) => timelineStart + index * 60 * 60 * 1000);
+    const timelinePoints = points.filter((point) => {
+        const time = timestamp(point);
+        return time >= timelineStart && time <= timelineEnd;
+    });
+    const minTemperature = roundToStep(Math.min(...timelinePoints.map((point) => point.value)));
+    const maxTemperature = roundToStep(Math.max(...timelinePoints.map((point) => point.value)));
+    const startTemperature = roundToStep((minTemperature + maxTemperature) / 2);
 
     function formatTemperature(value) {
         return `${value.toFixed(1)} °C`;
@@ -604,47 +616,36 @@
         chartViewToggle.textContent = commentsVisible ? "Normale Ansicht" : "Kommentierte Ansicht";
     });
 
-    function matchingTemperature(selectedTemperature) {
-        return points.reduce((closest, point) =>
-            Math.abs(point.value - selectedTemperature) < Math.abs(closest - selectedTemperature)
-                ? point.value
-                : closest
-        , points[0]?.value ?? selectedTemperature);
-    }
-
     function temperaturePeriods(selectedTemperature) {
-        const matchedTemperature = matchingTemperature(selectedTemperature);
         const periods = [];
 
         Object.keys(boxes).forEach((boxId) => {
-            const roomPoints = points
-                .filter((point) => point.box === Number(boxId) && timestamp(point) <= timelineEnd && Math.abs(point.value - matchedTemperature) < 0.051)
+            const roomPoints = timelinePoints
+                .filter((point) => point.box === Number(boxId))
                 .sort((a, b) => timestamp(a) - timestamp(b));
 
+            let current = null;
             roomPoints.forEach((point) => {
+                if (roundToStep(point.value) !== selectedTemperature) {
+                    current = null;
+                    return;
+                }
+
                 const pointTime = timestamp(point);
-                const current = periods[periods.length - 1];
-                if (current && current.box === Number(boxId) && pointTime - current.end <= 150000) {
+                if (current && pointTime - current.end <= 150000) {
                     current.end = pointTime;
-                    current.count += 1;
                 } else {
-                    periods.push({
-                        box: Number(boxId),
-                        value: point.value,
-                        start: pointTime,
-                        end: pointTime,
-                        count: 1
-                    });
+                    current = { box: Number(boxId), start: pointTime, end: pointTime };
+                    periods.push(current);
                 }
             });
         });
 
-        return { matchedTemperature, periods };
+        return periods;
     }
 
     function renderTimeline(selectedTemperature) {
-        const { matchedTemperature, periods } = temperaturePeriods(selectedTemperature);
-        const periodData = periods.map((period, index) => ({ ...period, index }));
+        const periodData = temperaturePeriods(selectedTemperature).map((period, index) => ({ ...period, index }));
         timelineAxis.innerHTML = timelineHours.map((time) => {
             const ratio = (time - timelineStart) / timelineDuration;
             return `<span style="left: ${ratio * 100}%">${formatTime(time)}</span>`;
@@ -675,7 +676,7 @@
             const endTime = period.end > period.start ? `–${formatTime(period.end)}` : "";
             periodTooltip.innerHTML = `
                 <strong>${formatTime(period.start)}${endTime}</strong>
-                <span>${boxes[period.box]} · ca. ${duration} Min.</span>
+                <span>${boxes[period.box]} · rund ${formatTemperature(selectedTemperature)} · ca. ${duration} Min.</span>
             `;
             periodTooltip.hidden = false;
             const timelineRect = timeline.getBoundingClientRect();
@@ -702,7 +703,7 @@
 
     function renderTemperature() {
         const selectedTemperature = Number(slider.value);
-        const range = Math.max(maxTemperature - minTemperature, 0.1);
+        const range = Math.max(maxTemperature - minTemperature, temperatureStep);
         const fillPercentage = ((selectedTemperature - minTemperature) / range) * 100;
         renderTimeline(selectedTemperature);
 
@@ -710,12 +711,17 @@
         fill.style.height = `${Math.max(5, Math.min(fillPercentage, 97))}%`;
     }
 
-    if (points.length) {
+    if (timelinePoints.length) {
         slider.min = minTemperature;
         slider.max = maxTemperature;
         slider.value = startTemperature;
         document.getElementById("scale-min").textContent = `${minTemperature.toFixed(1)}°`;
-        document.getElementById("scale-middle").textContent = `${startTemperature.toFixed(1)}°`;
+        const middleTick = document.getElementById("scale-middle");
+        middleTick.hidden = startTemperature === minTemperature || startTemperature === maxTemperature;
+        if (!middleTick.hidden) {
+            middleTick.textContent = `${startTemperature.toFixed(1)}°`;
+            middleTick.style.top = `${100 * (maxTemperature - startTemperature) / (maxTemperature - minTemperature)}%`;
+        }
         document.getElementById("scale-max").textContent = `${maxTemperature.toFixed(1)}°`;
         slider.addEventListener("input", renderTemperature);
         renderTemperature();
